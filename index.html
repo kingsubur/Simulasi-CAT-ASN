@@ -818,10 +818,7 @@
 
       <!-- Sub-tab Navigation -->
       <div class="flex flex-wrap gap-2">
-        <button id="fm-tab-live" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white shadow-sm cursor-pointer transition">
-          Live 28.000+ Formasi
-        </button>
-        <button id="fm-tab-cards" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer transition">
+        <button id="fm-tab-cards" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-teal-700 text-white shadow-sm cursor-pointer transition">
           Formasi, Jurusan &amp; Gaji
         </button>
         <button id="fm-tab-instansi" type="button" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer transition">
@@ -836,36 +833,7 @@
       </div>
 
       <!-- SUB-VIEW 0: KARTU FORMASI, JURUSAN, GAJI & ESTIMASI PERSAINGAN (PERSIS REFERENSI) -->
-      <div id="fm-view-live" class="space-y-3">
-        <div class="rounded-2xl overflow-hidden border border-teal-800/50 bg-[#0b1f23] shadow-lg">
-          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 bg-teal-950/90 border-b border-teal-800/60 text-xs text-teal-100">
-            <div class="flex items-center gap-2 font-semibold">
-              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              Tampilan Langsung Daftar Formasi CPNS 2026 (CASNhub)
-            </div>
-            <div class="flex items-center gap-2">
-              <button id="btn-reload-casnhub" type="button" class="px-2.5 py-1 rounded-lg bg-teal-800 hover:bg-teal-700 text-white font-semibold cursor-pointer transition">Muat Ulang</button>
-              <a href="https://casnhub.vercel.app/" target="_blank" rel="noopener" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-teal-100 font-semibold transition">Buka Penuh ↗</a>
-            </div>
-          </div>
-          <iframe
-            id="iframe-casnhub"
-            src="https://casnhub.vercel.app/"
-            title="Live 28.000+ Formasi CPNS 2026 — CASNhub"
-            class="w-full bg-white"
-            style="height: 78vh; min-height: 620px; border: 0;"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            allow="clipboard-write"
-          ></iframe>
-          <div class="px-4 py-2 bg-slate-900/95 text-[11px] text-slate-300 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
-            <span>Jika area di atas kosong karena pembatasan browser/server, gunakan tab <strong>Formasi, Jurusan &amp; Gaji</strong> atau buka penuh di tab baru.</span>
-            <a href="https://sscasn.bkn.go.id" target="_blank" rel="noopener" class="text-teal-300 hover:underline font-semibold">Sumber Resmi: sscasn.bkn.go.id</a>
-          </div>
-        </div>
-      </div>
-
-      <div id="fm-view-cards" class="hidden space-y-4">
+      <div id="fm-view-cards" class="space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
             <input id="fmc-search" type="text" placeholder="Cari instansi, jabatan, jurusan, lokasi..."
@@ -891,8 +859,18 @@
           <div id="fmc-quick-chips" class="flex gap-2 overflow-x-auto pb-1"></div>
         </div>
 
-        <div id="fmc-count" class="text-xs text-slate-500 font-medium px-1"></div>
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+          <div id="fmc-count" class="text-xs text-slate-600 font-semibold"></div>
+          <div class="flex items-center gap-2">
+            <span id="fmc-data-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">Memuat data…</span>
+          </div>
+        </div>
         <div id="fmc-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="fmc-pagination" class="hidden flex flex-wrap items-center justify-between gap-3 bg-white border border-slate-200 rounded-2xl px-4 py-3 shadow-sm">
+          <button id="fmc-prev" type="button" class="px-3.5 py-1.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-40 cursor-pointer transition">← Sebelumnya</button>
+          <span id="fmc-page-info" class="text-xs font-bold text-slate-700"></span>
+          <button id="fmc-next" type="button" class="px-3.5 py-1.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-xs font-bold text-white disabled:opacity-40 cursor-pointer transition">Berikutnya →</button>
+        </div>
 
         <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-xs text-amber-950 flex items-start gap-2.5">
           <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
@@ -1813,6 +1791,7 @@ function showScreen(name) {
   });
   toggleSidebar(false);
   renderOnlinePanels();
+  if (typeof renderFormasiCards === 'function') renderFormasiCards();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (window.lucide) lucide.createIcons();
 }
@@ -3266,7 +3245,7 @@ document.getElementById('side-nav-ranking').addEventListener('click', () => navi
 
 // ==================== DAFTAR FORMASI, STATISTIK BKN (23 INSTANSI) & JADWAL 2026 ====================
 const BKN_INSTANSI = [
-  { id: 'kemenkes', short: 'Kemenkes', name: 'Kementerian Kesehatan', formasi: null, quota: 12612, applicants: 88812, submit: 79782 },
+  { id: 'kemenkes', short: 'Kemenkes', name: 'Kementerian Kesehatan', formasi: 9922, quota: 12612, applicants: 88812, submit: 79782 },
   { id: 'kemenhut', short: 'Kemenhut', name: 'Kementerian Kehutanan', formasi: 3782, quota: 70000, applicants: 611568, submit: 541925 },
   { id: 'kejaksaan', short: 'Kejaksaan', name: 'Kejaksaan Republik Indonesia', formasi: 30, quota: 1660, applicants: 16230, submit: 14631 },
   { id: 'kemenag', short: 'Kemenag', name: 'Kementerian Agama', formasi: 2319, quota: 5840, applicants: 57526, submit: 55290 },
@@ -3290,6 +3269,7 @@ const BKN_INSTANSI = [
   { id: 'kemenham', short: 'KemenHAM', name: 'Kementerian Hak Asasi Manusia', formasi: 16, quota: 1000, applicants: 249817, submit: 221104 },
   { id: 'kemenkum', short: 'Kemenkum', name: 'Kementerian Hukum', formasi: 53, quota: 1297, applicants: 345298, submit: 314580 }
 ];
+
 
 const JADWAL_CPNS_2026 = [
   { no: 1, title: 'Pengumuman seleksi', date: '25 November – 9 Desember 2026', status: 'done' },
@@ -3831,7 +3811,7 @@ function renderFormasiCards() {
 
 function switchFormasiTab(tab) {
   fmActiveTab = tab;
-  ['live', 'cards', 'instansi', 'jadwal', 'kategori'].forEach(t => {
+  ['cards', 'instansi', 'jadwal', 'kategori'].forEach(t => {
     const view = document.getElementById(`fm-view-${t}`);
     const btn = document.getElementById(`fm-tab-${t}`);
     if (view) view.classList.toggle('hidden', t !== tab);
@@ -4029,13 +4009,7 @@ function renderFormasiExplorer() {
   if (window.lucide) lucide.createIcons();
 }
 
-document.getElementById('side-nav-formasi').addEventListener('click', () => navigateViaSidebar('formasi', () => switchFormasiTab('live')));
-document.getElementById('fm-tab-live').addEventListener('click', () => switchFormasiTab('live'));
-const reloadBtn = document.getElementById('btn-reload-casnhub');
-if (reloadBtn) reloadBtn.addEventListener('click', () => {
-  const ifr = document.getElementById('iframe-casnhub');
-  if (ifr) ifr.src = 'https://casnhub.vercel.app/?t=' + Date.now();
-});
+document.getElementById('side-nav-formasi').addEventListener('click', () => navigateViaSidebar('formasi', () => switchFormasiTab('cards')));
 document.getElementById('fm-tab-cards').addEventListener('click', () => switchFormasiTab('cards'));
 ['fmc-search', 'fmc-inst', 'fmc-edu', 'fmc-sort'].forEach(id => { const el = document.getElementById(id); if (el) el.addEventListener(id === 'fmc-search' ? 'input' : 'change', renderFormasiCards); });
 document.getElementById('btn-fd-close').addEventListener('click', () => { const ov = document.getElementById('formasi-detail-overlay'); ov.classList.add('hidden'); ov.classList.remove('flex'); });
@@ -4228,6 +4202,373 @@ if (window.lucide) lucide.createIcons();
     console.warn('Firebase init error:', e.message);
     setCloudBadge('○ Mode Lokal', false);
   }
+</script>
+
+
+<script>
+(function initFullFormasi28683() {
+  let REAL_ROWS = [];
+  let REAL_LOADED = false;
+  let CURRENT_PAGE = 1;
+  const PAGE_SIZE = 24;
+  let lastFiltered = [];
+  let debounceTimer = null;
+
+  const INST_TO_BKN = {
+    'mahkamah agung ri': 'ma',
+    'kementerian imigrasi dan pemasyarakatan': 'kemenimipas',
+    'kementerian hak asasi manusia': 'kemenham',
+    'kementerian keuangan': 'kemenkeu',
+    'kementerian pendidikan tinggi, sains, dan teknologi': 'kemendiktisaintek',
+    'kejaksaan republik indonesia': 'kejaksaan',
+    'badan pemeriksa keuangan': 'bpk',
+    'kementerian kesehatan': 'kemenkes',
+    'kementerian kehutanan': 'kemenhut',
+    'kementerian luar negeri': 'kemenlu',
+    'kementerian agama': 'kemenag',
+    'kementerian pertanian': 'kementan',
+    'kementerian pendidikan dasar dan menengah': 'kemendikdasmen',
+    'badan intelijen negara': 'bin',
+    'kementerian kelautan dan perikanan': 'kkp',
+    'kepolisian negara': 'polri',
+    'kementerian koperasi': 'kemenkop',
+    'kementerian hukum': 'kemenkum',
+    'kementerian kependudukan dan pembangunan keluarga/badan kependudukan dan keluarga berencana nasional': 'bkkbn',
+    'badan gizi nasional': 'bgn',
+    'badan pengawasan keuangan dan pembangunan': 'bpkp',
+    'badan siber dan sandi negara': 'bssn',
+    'badan pusat statistik': 'bps'
+  };
+
+  function getBknMap() {
+    const m = {};
+    if (typeof BKN_INSTANSI !== 'undefined') {
+      BKN_INSTANSI.forEach(i => { m[i.id] = i; });
+    }
+    return m;
+  }
+
+  function fmtJt(v) {
+    if (!v || v <= 0) return '-';
+    return 'Rp' + (v / 1e6).toFixed(1).replace('.', ',') + ' jt';
+  }
+
+  function decodePayload(data) {
+    const bknMap = getBknMap();
+    const { inst, jab, jenis, jen, edu, kat } = data.dict;
+    const out = new Array(data.rows.length);
+    for (let i = 0; i < data.rows.length; i++) {
+      const r = data.rows[i];
+      const instName = inst[r[0]] || 'Instansi';
+      const bknId = INST_TO_BKN[instName.toLowerCase()] || instName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      const bkn = bknMap[bknId];
+      const ratio = bkn && bkn.quota ? Math.round(bkn.applicants / bkn.quota) : 26;
+      const quota = r[6] || 1;
+      const smin = r[7] || 0, smax = r[8] || 0;
+      const eduStr = edu[r[5]] || 'Sesuai pengumuman SSCASN';
+      const majors = eduStr.split(/\s*\/\s*|\s*;\s*|\s*\|\s*/).map(s => s.trim()).filter(Boolean);
+      const estBase = quota * ratio;
+      const skdMin = Math.min(445, Math.max(320, Math.round(335 + Math.log2(Math.max(2, ratio)) * 14)));
+      const skdMax = Math.min(475, skdMin + 24);
+      const catStr = String(jenis[r[2]] || 'UMUM');
+      out[i] = {
+        id: 'RF-' + (i + 1),
+        instId: bknId,
+        instShort: (bkn && bkn.short) || instName.slice(0, 18),
+        instName,
+        jabatan: jab[r[1]] || 'JABATAN',
+        jenis: catStr,
+        catKey: catStr.toLowerCase().includes('cum') ? 'cumlaude' : (catStr.toLowerCase().includes('disabil') || catStr.toLowerCase().includes('papua') ? 'disabilitas' : 'umum'),
+        jenjang: jen[r[3]] || 'Lainnya',
+        jalur: 'CPNS',
+        lokasi: r[4] || 'Penempatan Instansi',
+        quota,
+        salaryMin: smin / 1e6,
+        salaryMax: smax / 1e6,
+        salaryText: (smin && smax) ? `${fmtJt(smin)} – ${fmtJt(smax)}` : 'Sesuai regulasi BKN',
+        estMin: Math.max(1, Math.round(estBase * 0.88)),
+        estMax: Math.max(2, Math.round(estBase * 1.12)),
+        ratio2024: null,
+        ratio2026: ratio,
+        skdMin,
+        skdMax,
+        usiaMin: r[9] || 18,
+        usiaMax: r[10] || 35,
+        totalProdi: r[11] || majors.length,
+        katSaingan: kat[r[12]] || '',
+        majors: majors.length ? majors : ['Sesuai pengumuman SSCASN'],
+        _search: (instName + ' ' + (jab[r[1]] || '') + ' ' + (r[4] || '') + ' ' + eduStr + ' ' + (jen[r[3]] || '')).toLowerCase()
+      };
+    }
+    return out;
+  }
+
+  function renderRealCards(resetPage) {
+    if (!REAL_LOADED) return;
+    if (resetPage) CURRENT_PAGE = 1;
+
+    const q = (document.getElementById('fmc-search')?.value || '').trim().toLowerCase();
+    const instSelVal = document.getElementById('fmc-inst')?.value || 'ALL';
+    const instFilter = (typeof fmcChipInst !== 'undefined' && fmcChipInst !== 'ALL') ? fmcChipInst : instSelVal;
+    const eduVal = (document.getElementById('fmc-edu')?.value || 'ALL').toLowerCase();
+    const sortVal = document.getElementById('fmc-sort')?.value || 'tight_desc';
+    const saved = typeof loadSavedCards === 'function' ? loadSavedCards() : [];
+
+    // Populate dropdowns once from real dataset
+    const instSel = document.getElementById('fmc-inst');
+    if (instSel && instSel.dataset.realPopulated !== '1') {
+      instSel.dataset.realPopulated = '1';
+      instSel.innerHTML = '<option value="ALL">Semua Instansi (23)</option>' +
+        [...new Map(REAL_ROWS.map(c => [c.instId, c.instName])).entries()]
+          .sort((a, b) => a[1].localeCompare(b[1]))
+          .map(([id, nm]) => `<option value="${id}">${nm}</option>`).join('');
+    }
+    const eduSel = document.getElementById('fmc-edu');
+    if (eduSel && eduSel.dataset.realPopulated !== '1') {
+      eduSel.dataset.realPopulated = '1';
+      const uniqEdu = [...new Set(REAL_ROWS.map(c => c.jenjang))].sort();
+      eduSel.innerHTML = '<option value="ALL">Semua Jenjang</option>' +
+        uniqEdu.map(j => `<option value="${j}">${j}</option>`).join('');
+    }
+
+    // Quick chips for all 23 instansi
+    const chipsEl = document.getElementById('fmc-quick-chips');
+    if (chipsEl && typeof BKN_INSTANSI !== 'undefined') {
+      const activeInst = (typeof fmcChipInst !== 'undefined') ? fmcChipInst : 'ALL';
+      const chipItems = [...BKN_INSTANSI].sort((a, b) => b.quota - a.quota);
+      chipsEl.innerHTML = [
+        `<button type="button" data-fmcchip="ALL" class="shrink-0 px-3 py-1.5 rounded-xl border text-left transition cursor-pointer ${activeInst === 'ALL' ? 'bg-teal-800 border-teal-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-teal-400'}">
+          <div class="text-xs font-bold">Semua Instansi</div>
+          <div class="text-[10px] opacity-80">142.954 kuota</div>
+        </button>`,
+        ...chipItems.map(i => `
+          <button type="button" data-fmcchip="${i.id}" class="shrink-0 px-3 py-1.5 rounded-xl border text-left transition cursor-pointer ${activeInst === i.id ? 'bg-teal-800 border-teal-700 text-white' : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-teal-400'}">
+            <div class="text-xs font-bold">${i.short}</div>
+            <div class="text-[10px] opacity-80">${i.quota.toLocaleString('id-ID')} kuota</div>
+          </button>`)
+      ].join('');
+      chipsEl.querySelectorAll('[data-fmcchip]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          window.fmcChipInst = btn.dataset.fmcchip;
+          if (typeof fmcChipInst !== 'undefined') fmcChipInst = btn.dataset.fmcchip;
+          const sel = document.getElementById('fmc-inst');
+          if (sel) sel.value = btn.dataset.fmcchip;
+          renderRealCards(true);
+        });
+      });
+    }
+
+    // Filter all 28.683 rows
+    let filtered = REAL_ROWS.filter(c => {
+      if (instFilter && instFilter !== 'ALL' && c.instId !== instFilter) return false;
+      if (eduVal && eduVal !== 'all' && !c.jenjang.toLowerCase().includes(eduVal)) return false;
+      if (sortVal === 'saved' && !saved.includes(c.id)) return false;
+      if (q && !c._search.includes(q)) return false;
+      return true;
+    });
+
+    if (sortVal === 'tight_desc') filtered.sort((a, b) => b.ratio2026 - a.ratio2026 || b.quota - a.quota);
+    else if (sortVal === 'tight_asc') filtered.sort((a, b) => a.ratio2026 - b.ratio2026 || b.quota - a.quota);
+    else if (sortVal === 'salary_desc') filtered.sort((a, b) => b.salaryMax - a.salaryMax || b.quota - a.quota);
+    else if (sortVal === 'quota_desc') filtered.sort((a, b) => b.quota - a.quota);
+
+    lastFiltered = filtered;
+    const total = filtered.length;
+    const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    if (CURRENT_PAGE > totalPages) CURRENT_PAGE = totalPages;
+    const start = (CURRENT_PAGE - 1) * PAGE_SIZE;
+    const pageItems = filtered.slice(start, start + PAGE_SIZE);
+
+    const countEl = document.getElementById('fmc-count');
+    if (countEl) {
+      countEl.textContent = `Menampilkan ${total ? (start + 1).toLocaleString('id-ID') : 0}–${Math.min(start + PAGE_SIZE, total).toLocaleString('id-ID')} dari ${total.toLocaleString('id-ID')} formasi (total database 28.683 formasi)`;
+    }
+
+    const grid = document.getElementById('fmc-grid');
+    if (grid) {
+      if (!pageItems.length) {
+        grid.innerHTML = '<div class="md:col-span-2 bg-white border border-slate-200 rounded-2xl p-8 text-center text-sm text-slate-500">Tidak ada formasi yang cocok dengan pencarian Anda.</div>';
+      } else {
+        grid.innerHTML = pageItems.map(c => {
+          const isSaved = saved.includes(c.id);
+          const ratioBadge = c.ratio2026 >= 100
+            ? { text: '• Sangat Ketat', cls: 'bg-rose-500/20 text-rose-200 border-rose-400/40' }
+            : c.ratio2026 >= 45
+              ? { text: '• Ketat', cls: 'bg-amber-500/20 text-amber-200 border-amber-400/40' }
+              : { text: '• Sedang', cls: 'bg-emerald-500/20 text-emerald-200 border-emerald-400/40' };
+          const barW = Math.min(100, Math.max(10, Math.round((c.ratio2026 / 260) * 100)));
+          const skdLeft = Math.max(0, Math.min(72, Math.round(((c.skdMin - 280) / 220) * 100)));
+          const skdWidth = Math.max(10, Math.min(35, Math.round(((c.skdMax - c.skdMin) / 220) * 100)));
+          const visibleMajors = c.majors.slice(0, 2);
+          const moreCount = Math.max(0, c.majors.length - 2);
+          return `
+            <div class="rounded-2xl bg-[#0d2227] border border-teal-800/60 p-4 text-white shadow-lg flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-[11px] font-semibold text-teal-200/90 truncate">${c.instName}</div>
+                  <h4 class="text-sm sm:text-base font-extrabold text-white leading-snug mt-0.5">${c.jabatan}</h4>
+                </div>
+                <button type="button" data-realsave="${c.id}" class="w-8 h-8 rounded-lg border flex items-center justify-center shrink-0 cursor-pointer transition ${isSaved ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-white/5 border-white/15 text-teal-200/70 hover:text-white'}" title="Simpan formasi">
+                  <span class="text-sm leading-none">${isSaved ? '★' : '☆'}</span>
+                </button>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[10px] font-bold">
+                <span class="px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-200 border border-teal-400/30">${c.jenis}</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/15">${c.jenjang}</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-200 border border-white/15">Usia ${c.usiaMin}–${c.usiaMax} thn</span>
+              </div>
+              <div class="text-[11px] text-teal-100/80 leading-relaxed flex items-start gap-1.5">
+                <span class="shrink-0">📍</span><span>${c.lokasi}</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-2 border-t border-teal-800/60">
+                <div>
+                  <div class="text-[9px] uppercase tracking-wide text-teal-300/80 font-bold">Kebutuhan</div>
+                  <div class="text-sm font-extrabold text-white mt-0.5">${c.quota.toLocaleString('id-ID')}</div>
+                </div>
+                <div>
+                  <div class="text-[9px] uppercase tracking-wide text-teal-300/80 font-bold">Gaji/Bulan</div>
+                  <div class="text-xs font-extrabold text-white mt-0.5">${c.salaryText}</div>
+                </div>
+                <div>
+                  <div class="text-[9px] uppercase tracking-wide text-teal-300/80 font-bold">Perkiraan*</div>
+                  <div class="text-xs font-extrabold text-teal-200 mt-0.5">~${c.estMin.toLocaleString('id-ID')}–${c.estMax.toLocaleString('id-ID')}</div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-[#07161a] border border-teal-900/80 p-3 space-y-2.5">
+                <div>
+                  <div class="flex items-center justify-between gap-2 text-[11px]">
+                    <span class="font-bold text-slate-200">Rasio instansi 2026</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${ratioBadge.cls}">${ratioBadge.text}</span>
+                  </div>
+                  <div class="mt-1.5 flex items-center gap-2 text-[10px]">
+                    <div class="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
+                      <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-teal-300" style="width:${barW}%"></div>
+                    </div>
+                    <span class="font-extrabold text-white w-14 text-right">~${c.ratio2026}:1</span>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-teal-900/80">
+                  <div class="flex items-center justify-between text-[11px]">
+                    <span class="font-bold text-slate-200">Prediksi Min. SKD*</span>
+                    <span class="font-extrabold text-teal-300">${c.skdMin}–${c.skdMax}</span>
+                  </div>
+                  <div class="mt-1 h-1.5 rounded-full bg-slate-800 relative overflow-hidden">
+                    <div class="h-full rounded-full bg-cyan-400 absolute" style="left:${skdLeft}%;width:${skdWidth}%"></div>
+                  </div>
+                  <div class="text-[9px] text-slate-400 mt-1">PG Umum: 311 (TWK 65 · TIU 80 · TKP 166)</div>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+                <span class="text-teal-300/80 font-bold mr-0.5">Pendidikan</span>
+                ${visibleMajors.map(m => `<span class="px-2 py-0.5 rounded-md bg-white/10 text-slate-100 border border-white/15 truncate max-w-[170px]">${m}</span>`).join('')}
+                ${moreCount > 0 ? `<span class="px-2 py-0.5 rounded-md bg-teal-500/20 text-teal-200 border border-teal-400/30 font-bold">+${moreCount} lainnya</span>` : ''}
+              </div>
+              <div class="flex items-center justify-between pt-1 mt-auto">
+                <span class="text-[10px] text-slate-400">${c.katSaingan || c.totalProdi + ' prodi'}</span>
+                <button type="button" data-realdetail="${c.id}" class="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold cursor-pointer transition">Detail Formasi →</button>
+              </div>
+            </div>`;
+        }).join('');
+
+        grid.querySelectorAll('[data-realsave]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.realsave;
+            const cur = typeof loadSavedCards === 'function' ? loadSavedCards() : [];
+            const idx = cur.indexOf(id);
+            if (idx >= 0) cur.splice(idx, 1); else cur.push(id);
+            localStorage.setItem('cpns_saved_cards_v1', JSON.stringify(cur));
+            const sb = document.getElementById('fm-saved-count');
+            if (sb) sb.textContent = cur.length;
+            renderRealCards(false);
+          });
+        });
+
+        grid.querySelectorAll('[data-realdetail]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const c = REAL_ROWS.find(x => x.id === btn.dataset.realdetail);
+            if (!c) return;
+            document.getElementById('fd-instansi').textContent = c.instName;
+            document.getElementById('fd-jabatan').textContent = c.jabatan;
+            document.getElementById('fd-lokasi').textContent = `${c.lokasi} • Usia ${c.usiaMin}–${c.usiaMax} tahun`;
+            document.getElementById('fd-quota').textContent = c.quota.toLocaleString('id-ID');
+            document.getElementById('fd-salary').textContent = c.salaryText;
+            document.getElementById('fd-est').textContent = `~${c.estMin.toLocaleString('id-ID')}–${c.estMax.toLocaleString('id-ID')}`;
+            document.getElementById('fd-ratio').textContent = `~${c.ratio2026} : 1`;
+            const skdEl = document.getElementById('fd-skd');
+            if (skdEl) skdEl.textContent = `${c.skdMin}–${c.skdMax}`;
+            const majEl = document.getElementById('fd-majors');
+            if (majEl) majEl.innerHTML = c.majors.map(m => `<span class="px-2 py-1 rounded-lg bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800">${m}</span>`).join('');
+            const ov = document.getElementById('formasi-detail-overlay');
+            if (ov) { ov.classList.remove('hidden'); ov.classList.add('flex'); }
+          });
+        });
+      }
+    }
+
+    const pgBox = document.getElementById('fmc-pagination');
+    const prevBtn = document.getElementById('fmc-prev');
+    const nextBtn = document.getElementById('fmc-next');
+    const infoEl = document.getElementById('fmc-page-info');
+    if (pgBox) {
+      pgBox.classList.toggle('hidden', total <= PAGE_SIZE);
+      if (infoEl) infoEl.textContent = `Halaman ${CURRENT_PAGE.toLocaleString('id-ID')} / ${totalPages.toLocaleString('id-ID')}`;
+      if (prevBtn) prevBtn.disabled = CURRENT_PAGE <= 1;
+      if (nextBtn) nextBtn.disabled = CURRENT_PAGE >= totalPages;
+    }
+  }
+
+  // Override pagination buttons
+  document.getElementById('fmc-prev')?.addEventListener('click', () => {
+    if (CURRENT_PAGE > 1) { CURRENT_PAGE--; renderRealCards(false); document.getElementById('fmc-count')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+  document.getElementById('fmc-next')?.addEventListener('click', () => {
+    const totalPages = Math.max(1, Math.ceil(lastFiltered.length / PAGE_SIZE));
+    if (CURRENT_PAGE < totalPages) { CURRENT_PAGE++; renderRealCards(false); document.getElementById('fmc-count')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  });
+
+  // Override search/filter inputs once real dataset loads
+  function hookRealFilters() {
+    const search = document.getElementById('fmc-search');
+    if (search) {
+      search.addEventListener('input', () => {
+        if (!REAL_LOADED) return;
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => renderRealCards(true), 180);
+      });
+    }
+    ['fmc-inst', 'fmc-edu', 'fmc-sort'].forEach(id => {
+      document.getElementById(id)?.addEventListener('change', () => {
+        if (!REAL_LOADED) return;
+        if (id === 'fmc-inst' && typeof fmcChipInst !== 'undefined') fmcChipInst = document.getElementById(id).value;
+        renderRealCards(true);
+      });
+    });
+  }
+  hookRealFilters();
+
+  // Attempt to load full 28.683 dataset from ./formasi_2026.json
+  const badge = document.getElementById('fmc-data-badge');
+  fetch('./formasi_2026.json')
+    .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); })
+    .then(data => {
+      if (!data || !Array.isArray(data.rows)) throw new Error('invalid');
+      REAL_ROWS = decodePayload(data);
+      REAL_LOADED = true;
+      // Override global renderFormasiCards so any sidebar/tab click uses full 28.683 dataset
+      window.renderFormasiCards = () => renderRealCards(false);
+      if (badge) {
+        badge.textContent = `● Data Lengkap: ${REAL_ROWS.length.toLocaleString('id-ID')} Formasi`;
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300';
+      }
+      renderRealCards(true);
+    })
+    .catch(() => {
+      if (badge) {
+        badge.textContent = '○ Snapshot 23 Instansi (upload formasi_2026.json untuk 28.683 penuh)';
+        badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300';
+      }
+    });
+})();
 </script>
 
 </body>
