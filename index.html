@@ -938,7 +938,7 @@
               <h3 class="text-base sm:text-lg font-bold text-slate-900">Jadwal Resmi Seleksi CPNS 2026/2027</h3>
               <p class="text-xs text-slate-500">Lampiran Surat Kepala BKN Nomor 9002/B-KS.04.01/SD/K/2026 (21 Desember 2026).</p>
             </div>
-            <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700 self-start sm:self-auto">Pendaftaran Ditutup: 27 Des 2026</span>
+            <span id="fm-jadwal-live-pill" class="text-[11px] font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 self-start sm:self-auto">Memuat status hari ini…</span>
           </div>
           <div id="fm-jadwal-list" class="space-y-2.5"></div>
         </div>
@@ -1792,6 +1792,7 @@ function showScreen(name) {
   toggleSidebar(false);
   renderOnlinePanels();
   if (typeof renderFormasiCards === 'function') renderFormasiCards();
+  if (typeof renderJadwal === 'function') renderJadwal();
   window.scrollTo({ top: 0, behavior: 'smooth' });
   if (window.lucide) lucide.createIcons();
 }
@@ -3272,33 +3273,33 @@ const BKN_INSTANSI = [
 
 
 const JADWAL_CPNS_2026 = [
-  { no: 1, title: 'Pengumuman seleksi', date: '25 November – 9 Desember 2026', status: 'done' },
-  { no: 2, title: 'Pendaftaran seleksi (diperpanjang)', date: '27 November – 27 Desember 2026', status: 'active' },
-  { no: 3, title: 'Seleksi administrasi', date: '27 November 2026 – 4 Januari 2027', status: 'active' },
-  { no: 4, title: 'Pengumuman hasil seleksi administrasi', date: '5 – 8 Januari 2027', status: 'next' },
-  { no: 5, title: 'Masa sanggah administrasi', date: '9 – 11 Januari 2027', status: 'upcoming' },
-  { no: 6, title: 'Jawab sanggah administrasi', date: '9 – 13 Januari 2027', status: 'upcoming' },
-  { no: 7, title: 'Pengumuman pasca masa sanggah', date: '14 – 16 Januari 2027', status: 'upcoming' },
-  { no: 8, title: 'Pemetaan lokasi SKD', date: '17 – 22 Januari 2027', status: 'upcoming' },
-  { no: 9, title: 'Penjadwalan SKD', date: '23 – 26 Januari 2027', status: 'upcoming' },
-  { no: 10, title: 'Pengumuman daftar peserta, waktu & tempat SKD', date: '27 Januari – 1 Februari 2027', status: 'upcoming' },
-  { no: 11, title: 'Pelaksanaan SKD CPNS', date: '2 – 21 Februari 2027', status: 'highlight' },
-  { no: 12, title: 'Pengolahan nilai SKD', date: '17 – 28 Februari 2027', status: 'upcoming' },
-  { no: 13, title: 'Pengumuman hasil SKD', date: '1 – 7 Maret 2027', status: 'upcoming' },
-  { no: 14, title: 'Pemetaan titik lokasi SKB dengan CAT', date: '16 – 17 Maret 2027', status: 'upcoming' },
-  { no: 15, title: 'Pemilihan titik lokasi SKB CAT oleh peserta', date: '18 – 20 Maret 2027', status: 'upcoming' },
-  { no: 16, title: 'Penjadwalan SKB dengan CAT', date: '21 – 23 Maret 2027', status: 'upcoming' },
-  { no: 17, title: 'Pengumuman daftar peserta, waktu & tempat SKB CAT', date: '24 – 29 Maret 2027', status: 'upcoming' },
-  { no: 18, title: 'Pelaksanaan SKB CPNS (CAT)', date: '30 Maret – 6 April 2027', status: 'highlight' },
-  { no: 19, title: 'Pelaksanaan SKB CPNS non-CAT', date: '3 – 12 April 2027', status: 'upcoming' },
-  { no: 20, title: 'Integrasi nilai SKD dan SKB', date: '13 – 17 April 2027', status: 'upcoming' },
-  { no: 21, title: 'Pengumuman hasil akhir CPNS', date: '15 – 20 April 2027', status: 'highlight' },
-  { no: 22, title: 'Masa sanggah hasil akhir', date: '21 – 23 April 2027', status: 'upcoming' },
-  { no: 23, title: 'Jawab sanggah hasil akhir', date: '21 – 24 April 2027', status: 'upcoming' },
-  { no: 24, title: 'Pengolahan seleksi hasil sanggah', date: '25 – 28 April 2027', status: 'upcoming' },
-  { no: 25, title: 'Pengumuman pasca masa sanggah', date: '29 April – 2 Mei 2027', status: 'upcoming' },
-  { no: 26, title: 'Pengisian DRH NIP CPNS', date: '3 – 17 Mei 2027', status: 'upcoming' },
-  { no: 27, title: 'Usul penetapan NIP CPNS', date: '8 – 22 Mei 2027', status: 'upcoming' }
+  { no: 1, title: 'Pengumuman seleksi', date: '25 November – 9 Desember 2026', start: '2026-11-25', end: '2026-12-09' },
+  { no: 2, title: 'Pendaftaran seleksi (diperpanjang)', date: '27 November – 27 Desember 2026', start: '2026-11-27', end: '2026-12-27' },
+  { no: 3, title: 'Seleksi administrasi', date: '27 November 2026 – 4 Januari 2027', start: '2026-11-27', end: '2027-01-04' },
+  { no: 4, title: 'Pengumuman hasil seleksi administrasi', date: '5 – 8 Januari 2027', start: '2027-01-05', end: '2027-01-08' },
+  { no: 5, title: 'Masa sanggah administrasi', date: '9 – 11 Januari 2027', start: '2027-01-09', end: '2027-01-11' },
+  { no: 6, title: 'Jawab sanggah administrasi', date: '9 – 13 Januari 2027', start: '2027-01-09', end: '2027-01-13' },
+  { no: 7, title: 'Pengumuman pasca masa sanggah', date: '14 – 16 Januari 2027', start: '2027-01-14', end: '2027-01-16' },
+  { no: 8, title: 'Pemetaan lokasi SKD', date: '17 – 22 Januari 2027', start: '2027-01-17', end: '2027-01-22' },
+  { no: 9, title: 'Penjadwalan SKD', date: '23 – 26 Januari 2027', start: '2027-01-23', end: '2027-01-26' },
+  { no: 10, title: 'Pengumuman daftar peserta, waktu & tempat SKD', date: '27 Januari – 1 Februari 2027', start: '2027-01-27', end: '2027-02-01' },
+  { no: 11, title: 'Pelaksanaan SKD CPNS', date: '2 – 21 Februari 2027', start: '2027-02-02', end: '2027-02-21', important: true },
+  { no: 12, title: 'Pengolahan nilai SKD', date: '17 – 28 Februari 2027', start: '2027-02-17', end: '2027-02-28' },
+  { no: 13, title: 'Pengumuman hasil SKD', date: '1 – 7 Maret 2027', start: '2027-03-01', end: '2027-03-07' },
+  { no: 14, title: 'Pemetaan titik lokasi SKB dengan CAT', date: '16 – 17 Maret 2027', start: '2027-03-16', end: '2027-03-17' },
+  { no: 15, title: 'Pemilihan titik lokasi SKB CAT oleh peserta', date: '18 – 20 Maret 2027', start: '2027-03-18', end: '2027-03-20' },
+  { no: 16, title: 'Penjadwalan SKB dengan CAT', date: '21 – 23 Maret 2027', start: '2027-03-21', end: '2027-03-23' },
+  { no: 17, title: 'Pengumuman daftar peserta, waktu & tempat SKB CAT', date: '24 – 29 Maret 2027', start: '2027-03-24', end: '2027-03-29' },
+  { no: 18, title: 'Pelaksanaan SKB CPNS (CAT)', date: '30 Maret – 6 April 2027', start: '2027-03-30', end: '2027-04-06', important: true },
+  { no: 19, title: 'Pelaksanaan SKB CPNS non-CAT', date: '3 – 12 April 2027', start: '2027-04-03', end: '2027-04-12' },
+  { no: 20, title: 'Integrasi nilai SKD dan SKB', date: '13 – 17 April 2027', start: '2027-04-13', end: '2027-04-17' },
+  { no: 21, title: 'Pengumuman hasil akhir CPNS', date: '15 – 20 April 2027', start: '2027-04-15', end: '2027-04-20', important: true },
+  { no: 22, title: 'Masa sanggah hasil akhir', date: '21 – 23 April 2027', start: '2027-04-21', end: '2027-04-23' },
+  { no: 23, title: 'Jawab sanggah hasil akhir', date: '21 – 24 April 2027', start: '2027-04-21', end: '2027-04-24' },
+  { no: 24, title: 'Pengolahan seleksi hasil sanggah', date: '25 – 28 April 2027', start: '2027-04-25', end: '2027-04-28' },
+  { no: 25, title: 'Pengumuman pasca masa sanggah', date: '29 April – 2 Mei 2027', start: '2027-04-29', end: '2027-05-02' },
+  { no: 26, title: 'Pengisian DRH NIP CPNS', date: '3 – 17 Mei 2027', start: '2027-05-03', end: '2027-05-17' },
+  { no: 27, title: 'Usul penetapan NIP CPNS', date: '8 – 22 Mei 2027', start: '2027-05-08', end: '2027-05-22' }
 ];
 
 const SAVED_INST_KEY = 'cpns_saved_instansi_v1';
@@ -3829,32 +3830,67 @@ function switchFormasiTab(tab) {
 function renderJadwal() {
   const box = document.getElementById('fm-jadwal-list');
   if (!box) return;
+  // Hitung tanggal hari ini sesuai waktu lokal perangkat (real-time)
+  const now = new Date();
+  const todayMid = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  const DAY_MS = 86400000;
+  const parseISO = s => {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d).getTime();
+  };
+
+  // Update badge status header real-time
+  const skdStart = parseISO('2027-02-02');
+  const skdDaysLeft = Math.ceil((skdStart - todayMid) / DAY_MS);
+  const pillEl = document.getElementById('fm-jadwal-live-pill');
+  if (pillEl) {
+    const tglStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+    pillEl.textContent = skdDaysLeft > 0
+      ? `Hari ini: ${tglStr} • SKD ${skdDaysLeft} hari lagi`
+      : skdDaysLeft === 0
+        ? `Hari ini: ${tglStr} • SKD dimulai hari ini!`
+        : `Hari ini: ${tglStr}`;
+  }
+
+  let markedNext = false;
   box.innerHTML = JADWAL_CPNS_2026.map(j => {
+    const s = parseISO(j.start);
+    const e = parseISO(j.end);
     let badge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">Akan Datang</span>';
     let rowCls = 'bg-white border-slate-200';
-    if (j.status === 'done') {
+    let countdown = '';
+
+    if (todayMid > e) {
       badge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">Selesai</span>';
       rowCls = 'bg-slate-50/70 border-slate-200 opacity-75';
-    } else if (j.status === 'active') {
-      badge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Berjalan</span>';
-      rowCls = 'bg-emerald-50/60 border-emerald-300';
-    } else if (j.status === 'next') {
-      badge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Tahap Berikutnya</span>';
-      rowCls = 'bg-blue-50/60 border-blue-300';
-    } else if (j.status === 'highlight') {
-      badge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Penting</span>';
-      rowCls = 'bg-amber-50/50 border-amber-300';
+    } else if (todayMid >= s && todayMid <= e) {
+      const left = Math.round((e - todayMid) / DAY_MS);
+      countdown = left === 0 ? 'Hari terakhir!' : `Sisa ${left} hari lagi`;
+      badge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">● Berjalan</span>';
+      rowCls = 'bg-emerald-50/70 border-emerald-300';
+    } else {
+      const daysUntil = Math.round((s - todayMid) / DAY_MS);
+      countdown = `Mulai ${daysUntil} hari lagi`;
+      if (!markedNext) {
+        markedNext = true;
+        badge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-700">Tahap Berikutnya</span>';
+        rowCls = 'bg-blue-50/60 border-blue-300';
+      } else if (j.important) {
+        badge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Penting</span>';
+        rowCls = 'bg-amber-50/50 border-amber-300';
+      }
     }
+
     return `
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-xl border ${rowCls}">
         <div class="flex items-start sm:items-center gap-3">
-          <span class="w-7 h-7 rounded-lg bg-cat-navy text-white text-xs font-bold flex items-center justify-center shrink-0">${j.no}</span>
+          <span class="w-7 h-7 rounded-lg bg-slate-900 text-white text-xs font-extrabold flex items-center justify-center shrink-0">${j.no}</span>
           <div>
             <div class="text-xs sm:text-sm font-bold text-slate-900">${j.title}</div>
-            <div class="text-xs text-slate-600">${j.date}</div>
+            <div class="text-[11px] text-slate-500">${j.date}${countdown ? ` • <strong class="text-slate-700">${countdown}</strong>` : ''}</div>
           </div>
         </div>
-        <div class="shrink-0 self-start sm:self-center">${badge}</div>
+        <div class="self-end sm:self-center shrink-0">${badge}</div>
       </div>`;
   }).join('');
 }
